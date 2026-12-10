@@ -39,13 +39,15 @@ readme = "README.md"
 version = "1.9"
 features = ["std"]
 
-# sotf pins sotf-3rdparties at 05f47ae9 while sotf-daw/autoeq pin
-# e2bd32ed (its descendant); mono takes the newer rev (B7 rev-pinning).
+# B7-fix: gpui takes no rev, matching the per-repo manifests.
+# gpui-toolkit crates depend on sotf-3rdparties with no rev; pinning
+# ?rev= duplicates the gpui crate and a same-repo [patch] cannot unify
+# the references. The mono lock pins the bare source's precise commit
+# (e2bd32ed at fix time).
 [deps.gpui]
 package = "sotf-gpui-toolkit-gpui"
 version = "0.2.3"
 git = "https://github.com/pierreaubert/sotf-3rdparties"
-rev = "e2bd32ed1594103ad31a77b79ae078ff0cf8f395"
 
 [deps.rubato]
 package = "sotf-rubato"

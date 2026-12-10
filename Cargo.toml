@@ -157,22 +157,22 @@ driver-common = { path = "sotf-daw/crates/driver-common" }
 driver-hal = { path = "sotf-daw/crates/driver-hal" }
 env_logger = { version = "0.11" }
 glam = { version = "0.34.1" }
-gpui = { package = "sotf-gpui-toolkit-gpui", version = "0.2.3", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "e2bd32ed1594103ad31a77b79ae078ff0cf8f395" }
-gpui-android = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "9caac53b1e2198e2ffff386a01e7de948d97f0a0" }
-gpui-au = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui-audio-kit = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui-builder = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui-d3rs = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui-design = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui-design-tools = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui-ios = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui-keybinding = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui-px = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui-themes = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui-ui-kit = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "36bb357e8d17667c6dc0bce7c2443223c9b9070e" }
-gpui_linux = { package = "sotf-gpui-toolkit-gpui-linux", version = "0.1.0", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "05f47ae9a5cede49d35f85b311c63459c2722130" }
-gpui_macos = { package = "sotf-gpui-toolkit-gpui-macos", version = "0.1.2", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "05f47ae9a5cede49d35f85b311c63459c2722130", features = [ "font-kit" ] }
-gpui_windows = { package = "sotf-gpui-toolkit-gpui-windows", version = "0.1.2", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "05f47ae9a5cede49d35f85b311c63459c2722130" }
+gpui = { package = "sotf-gpui-toolkit-gpui", version = "0.2.3", git = "https://github.com/pierreaubert/sotf-3rdparties" }
+gpui-android = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-au = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-audio-kit = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-builder = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-d3rs = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-design = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-design-tools = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-ios = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-keybinding = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-px = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-themes = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui-ui-kit = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
+gpui_linux = { package = "sotf-gpui-toolkit-gpui-linux", version = "0.1.0", git = "https://github.com/pierreaubert/sotf-3rdparties" }
+gpui_macos = { package = "sotf-gpui-toolkit-gpui-macos", version = "0.1.2", git = "https://github.com/pierreaubert/sotf-3rdparties", features = [ "font-kit" ] }
+gpui_windows = { package = "sotf-gpui-toolkit-gpui-windows", version = "0.1.2", git = "https://github.com/pierreaubert/sotf-3rdparties" }
 hex = { version = "0.4" }
 hound = { version = "3.5" }
 id3 = { version = "1.16.3" }
