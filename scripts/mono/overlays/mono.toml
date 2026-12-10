@@ -38,3 +38,17 @@ readme = "README.md"
 # defaults-on plus std is the safer superset for mono check/test.
 version = "1.9"
 features = ["std"]
+
+# sotf pins sotf-3rdparties at 05f47ae9 while sotf-daw/autoeq pin
+# e2bd32ed (its descendant); mono takes the newer rev (B7 rev-pinning).
+[deps.gpui]
+package = "sotf-gpui-toolkit-gpui"
+version = "0.2.3"
+git = "https://github.com/pierreaubert/sotf-3rdparties"
+rev = "e2bd32ed1594103ad31a77b79ae078ff0cf8f395"
+
+[deps.rubato]
+package = "sotf-rubato"
+version = "5.0.0"
+git = "https://github.com/pierreaubert/sotf-3rdparties"
+rev = "e2bd32ed1594103ad31a77b79ae078ff0cf8f395"
