@@ -4,6 +4,15 @@ on:
   push:
     branches:
       - 'release/**'
+  # PR gate: phase/platform inputs are absent on pull_request, so the
+  # host-check jobs below run their default 'metadata' phase only.
+  # The heavy phases (tests, qa, resolve) stay workflow_dispatch-only
+  # (resolve is already dispatch-gated); no nightly schedule exists in
+  # this workflow to preserve.
+  pull_request:
+    branches:
+      - main
+      - 'release/**'
   workflow_dispatch:
     inputs:
       phase:
@@ -14,7 +23,7 @@ on:
       platform:
         description: Runner platform
         type: choice
-        options: [all, macos, linux]
+        options: [all, macos, linux, windows]
         default: all
       workspace:
         description: Optional focused Linux workspace; all retains full phase scope
@@ -149,6 +158,55 @@ jobs:
           path: |
             checkout-sources.log
             target/release-gitea/aggregate-qa-linux/
+          if-no-files-found: error
+
+  # Windows host-check, mirroring the macos job above (qa.py already
+  # accepts --platform windows). Runner label 'windows-x64' follows the
+  # Gitea precedent in sotf/.gitea/workflows/release.yml (shell: bash).
+  # ASSUMPTION: a runner carrying label 'windows-x64' is registered for
+  # this instance/repo. The root fleet otherwise uses m4 /
+  # x86:linux:host / ubuntu-latest; if Windows is registered under the
+  # root pattern instead, change runs-on to x86:windows:host.
+  # This job has NOT been executed; it needs that registered runner.
+  windows:
+    if: (github.event_name != 'workflow_dispatch' || github.event.inputs.phase != 'resolve') && (github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'windows') && (github.event_name != 'workflow_dispatch' || (inputs.workspace || 'all') == 'all')
+    runs-on: windows-x64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require Python 3.11 or newer
+        shell: bash
+        run: |
+          PYTHON_BIN="$(command -v python3 || command -v python)"
+          test -n "$PYTHON_BIN"
+          "$PYTHON_BIN" -c 'import sys; print(sys.version); assert sys.version_info >= (3, 11), "Python 3.11+ required"'
+          echo "PYTHON_BIN=$PYTHON_BIN" >> "$GITHUB_ENV"
+      - name: Checkout pinned sibling repositories
+        shell: bash
+        env:
+          GITEA_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}
+        run: |
+          set -o pipefail
+          "$PYTHON_BIN" scripts/release/checkout_sources.py 2>&1 | tee checkout-sources.log
+      - name: Validate Windows release sources
+        shell: bash
+        env:
+          RELEASE_PHASE: ${{ github.event.inputs.phase || 'metadata' }}
+        run: |
+          if [ "$RELEASE_PHASE" = qa ]; then
+            echo 'No reviewed full Windows QA lane exists yet; run metadata, check, or tests phases. Windows coverage remains INCOMPLETE.' >&2
+            exit 1
+          fi
+          "$PYTHON_BIN" scripts/release/qa.py "$RELEASE_PHASE" --platform windows --require-clean --output target/release-gitea/aggregate-qa-windows
+      - name: Upload Windows evidence
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: aggregate-qa-windows
+          path: |
+            checkout-sources.log
+            target/release-gitea/aggregate-qa-windows/
           if-no-files-found: error
 
   scripts:
