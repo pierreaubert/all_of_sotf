@@ -1,0 +1,46 @@
+This repository bundles several first-party SOTF workspaces. Each component
+below is present under its own directory, and the license named for it is the
+license declared in that component's Cargo manifest (`[workspace.package]`
+or the top-level `[package]` table).
+
+First-party components
+
+- `sotf` — GPL-3.0-or-later (`sotf/Cargo.toml`: `license =
+  "GPL-3.0-or-later"`, authors "Pierre F. Aubert pierre@spinorama.org",
+  repository https://github.com/pierreaubert/sotf).
+- `sotf-daw` — GPL-3.0-or-later (`sotf-daw/Cargo.toml`: `license =
+  "GPL-3.0-or-later"`, authors "Pierre F. Aubert pierre@spinorama.org",
+  repository https://github.com/pierreaubert/all_of_sotf).
+- `sotf-systemwide` — GPL-3.0-or-later (`sotf-systemwide/Cargo.toml`:
+  `license = "GPL-3.0-or-later"`, repository
+  https://github.com/pierreaubert/all_of_sotf).
+- `sotf-capture` — GPL-3.0-or-later (`sotf-capture/Cargo.toml`: `license =
+  "GPL-3.0-or-later"`, authors "Pierre F. Aubert pierre@spinorama.org",
+  repository https://github.com/pierreaubert/sotf-capture).
+- `autoeq` — GPL-3.0-or-later: the root `autoeq/Cargo.toml`
+  `[workspace.package]` declares no license; the member crates under
+  `autoeq/crates/` declare `license = "GPL-3.0-or-later"`.
+- `math-audio` — ISC (`math-audio/Cargo.toml`: `license = "ISC"`, authors
+  "Pierre F. Aubert pierre@spinorama.org", repository
+  https://github.com/pierreaubert/math-audio). The workspace manifest
+  declares no single version; crates are versioned individually.
+- `sofa-reader` — MIT (`sofa-reader/Cargo.toml`: `license = "MIT"`,
+  repository https://github.com/pierreaubert/sofa-reader). The full MIT
+  text is in `sofa-reader/LICENSE` (Copyright (c) 2026 sofa-reader
+  contributors).
+
+The full text of the GNU General Public License version 3 is in the
+top-level `LICENSE` file of this repository, copied verbatim from
+`sotf-3rdparties/rdsd2pcm/LICENSE` (the `rdsd2pcm` crate in
+`sotf-3rdparties` declares `license = "GPL-3.0-or-later"`).
+
+Vendored third-party sources
+
+`sotf-3rdparties/` holds patched and pinned third-party sources used by
+the workspaces above. Per `sotf-3rdparties/README.md`, `FORKS.json` is
+the maintenance inventory: each entry identifies the upstream source,
+the exact revision when known, the licenses, and the reason the fork is
+retained, and per-fork notes complement the original upstream READMEs,
+licenses, and manifests, which are preserved in place. One exception
+noted there: `rdsd2pcm/src/dsd_reader` retains its own MIT/Apache
+licenses, while `rdsd2pcm` itself is GPL-3.0-or-later.
