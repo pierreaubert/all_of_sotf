@@ -39,6 +39,7 @@ MONO_REPOS = [
     "sotf",
     "sotf-capture",
     "sotf-daw",
+    "sotf-midi",
     "sotf-systemwide",
 ]
 

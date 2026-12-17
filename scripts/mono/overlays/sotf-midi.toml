@@ -1,0 +1,11 @@
+# Mono overlay for the `sotf-midi` directory: per-repo participation in
+# the aggregate Cargo workspace. Optional schema:
+#   [mono]
+#   exclude_members = ["crates/something"]  # skip these members in mono
+[mono]
+# PERMANENT: sotf-midi is its own workspace root (standalone hygiene) and
+# every consumer takes it via git, so mono resolves the git rev and never
+# lists the working copy (cargo forbids root packages in outer workspaces).
+exclude_members = [
+    ".",
+]

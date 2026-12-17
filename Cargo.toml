@@ -36,7 +36,6 @@ members = [
     "math-audio/crates/math-test-functions",
     "sotf-daw/crates/driver-common",
     "sotf-daw/crates/sotf-iamf",
-    "sotf-daw/crates/sotf-midi",
     "sotf-daw/crates/sotf-plugins/crates/plugins-bridge",
     "sotf-daw/crates/sotf-plugins/crates/plugins-denoiser",
     "sotf-daw/crates/sotf-plugins/crates/plugins-gpui",
@@ -90,6 +89,8 @@ members = [
     "sotf-daw/crates/sotf-streaming",
     "sotf-daw/crates/sotf-test-macros",
     "sotf-systemwide/crates/callback-metrics",
+    "sotf-systemwide/crates/sotf-ctl",
+    "sotf-systemwide/crates/sotf-tray",
     "sotf/crates/app-android",
     "sotf/crates/sotf-dev-api",
     "sotf/crates/sotf-dev-driver",
@@ -136,7 +137,7 @@ base64 = { version = "0.23" }
 bincode = { version = "2.0.1", features = [ "serde" ] }
 block2 = { version = "0.6" }
 bytemuck = { version = "1.14", features = [ "derive" ] }
-byteorder = { version = "1.5" }
+byteorder = { version = "1" }
 cbindgen = { version = "0.29.4" }
 chacha20 = { version = "=0.10.2", features = [ "rng" ], default-features = false }
 chacha20poly1305 = { version = "0.11", features = [ "zeroize" ] }
@@ -172,7 +173,7 @@ gpui-px = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolki
 gpui-themes = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
 gpui-ui-kit = { version = "0.11", git = "https://github.com/pierreaubert/gpui-toolkit", rev = "f1a07bf5617e72a662944093e9525c63cf0d64b6" }
 gpui_linux = { package = "sotf-gpui-toolkit-gpui-linux", version = "0.1.0", git = "https://github.com/pierreaubert/sotf-3rdparties" }
-gpui_macos = { package = "sotf-gpui-toolkit-gpui-macos", version = "0.1.2", git = "https://github.com/pierreaubert/sotf-3rdparties", features = [ "font-kit" ] }
+gpui_macos = { package = "sotf-gpui-toolkit-gpui-macos", version = "0.1.2", git = "https://github.com/pierreaubert/sotf-3rdparties", features = [ "font-kit", "runtime_shaders" ] }
 gpui_windows = { package = "sotf-gpui-toolkit-gpui-windows", version = "0.1.2", git = "https://github.com/pierreaubert/sotf-3rdparties" }
 hex = { version = "0.4" }
 hound = { version = "3.5" }
@@ -182,22 +183,22 @@ insta = { version = "1.42", features = [ "json" ] }
 libc = { version = "=0.2.191" }
 libloading = { version = "0.9.0" }
 libm = { version = "=0.2.16", default-features = false }
-librespot-core = { package = "sotf-librespot-core", version = "0.8", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "05f47ae9a5cede49d35f85b311c63459c2722130", default-features = false }
-librespot-playback = { package = "sotf-librespot-playback", version = "0.8", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "05f47ae9a5cede49d35f85b311c63459c2722130", default-features = false }
-librespot-protocol = { package = "sotf-librespot-protocol", version = "0.8", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "05f47ae9a5cede49d35f85b311c63459c2722130", default-features = false }
+librespot-core = { package = "sotf-librespot-core", version = "0.8", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "68f21608d97a7f8dab3885515cbf139ad9e0912a", default-features = false }
+librespot-playback = { package = "sotf-librespot-playback", version = "0.8", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "68f21608d97a7f8dab3885515cbf139ad9e0912a", default-features = false }
+librespot-protocol = { package = "sotf-librespot-protocol", version = "0.8", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "68f21608d97a7f8dab3885515cbf139ad9e0912a", default-features = false }
 lofty = { version = "0.25.5" }
 log = { version = "0.4.28" }
 m3u8-rs = { version = "6" }
-math-analog = { version = "0.5", git = "https://github.com/pierreaubert/math-audio", rev = "7373753147899a886ab716bb7749e4ee11feef18" }
-math-autodiff = { version = "0.6", git = "https://github.com/pierreaubert/math-audio", rev = "7373753147899a886ab716bb7749e4ee11feef18" }
+math-analog = { version = "0.6", git = "https://github.com/pierreaubert/math-audio", rev = "41585b72ec4d9d81e5937c91480f3022e8e47b52" }
+math-autodiff = { version = "0.6", git = "https://github.com/pierreaubert/math-audio", rev = "41585b72ec4d9d81e5937c91480f3022e8e47b52" }
+math-convex-hull = { version = "0.6", git = "https://github.com/pierreaubert/math-audio", rev = "41585b72ec4d9d81e5937c91480f3022e8e47b52" }
+math-delaunay = { version = "0.5" }
 math-dsp = { path = "math-audio/crates/math-dsp" }
 math-iir-fir = { path = "math-audio/crates/math-iir-fir" }
 math-optimisation = { path = "math-audio/crates/math-optimisation" }
 math-rir = { path = "math-audio/crates/math-rir" }
 math-test-functions = { path = "math-audio/crates/math-test-functions", default-features = false }
 memmap2 = { version = "0.9.11" }
-metaheuristics-nature = { package = "sotf-metaheuristics-nature", version = "10.1", git = "https://github.com/pierreaubert/sotf-3rdparties", rev = "e2bd32ed1594103ad31a77b79ae078ff0cf8f395" }
-midir = { version = "0.11" }
 mimalloc = { version = "0.1" }
 mpris-server = { version = "0.9" }
 nalgebra = { version = "0.35", features = [ "std" ], default-features = false }
@@ -265,7 +266,7 @@ sotf-federation = { path = "sotf/crates/sotf-server/crates/sotf-federation" }
 sotf-host = { path = "sotf-daw/crates/sotf-plugins/crates/sotf-host", default-features = false }
 sotf-iamf = { path = "sotf-daw/crates/sotf-iamf" }
 sotf-media-controls = { path = "sotf/crates/sotf-media-controls" }
-sotf-midi = { path = "sotf-daw/crates/sotf-midi" }
+sotf-midi = { version = "0.2", git = "https://github.com/pierreaubert/sotf-midi", rev = "7b631e243d7c7f1b597fee39d44f188a4fb55f2c" }
 sotf-mpd = { path = "sotf/crates/sotf-server/crates/sotf-mpd" }
 sotf-player = { path = "sotf/crates/sotf-player" }
 sotf-plugin-aae = { path = "sotf-daw/crates/sotf-plugins/crates/sotf-plugin-aae" }
@@ -358,35 +359,60 @@ zip = { version = "9.1.3", default-features = false }
 [workspace.lints.clippy]
 allow_attributes_without_reason = "warn"
 as_pointer_underscore = "warn"
+assert_is_empty = "allow"
 assertions_on_result_states = "warn"
 cargo = { level = "warn", priority = -1 }
+cargo_common_metadata = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
 clone_on_ref_ptr = "warn"
 complexity = { level = "warn", priority = -1 }
 correctness = { level = "warn", priority = -1 }
+default_trait_access = "allow"
 deref_by_slicing = "warn"
 disallowed_script_idents = "warn"
 empty_drop = "warn"
 empty_enum_variants_with_brackets = "warn"
 empty_structs_with_brackets = "warn"
+enum_glob_use = "allow"
+float_cmp = "allow"
+fn_params_excessive_bools = "allow"
 fn_to_numeric_cast_any = "warn"
 if_then_some_else_none = "warn"
+inline_always = "allow"
+items_after_statements = "allow"
 literal_string_with_formatting_args = "allow"
 manual_checked_ops = "allow"
+many_single_char_names = "allow"
 map_err_ignore = "warn"
+match_same_arms = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
 multiple_crate_versions = "warn"
+needless_pass_by_value = "allow"
 pedantic = { level = "warn", priority = -1 }
 perf = { level = "warn", priority = -1 }
+redundant_closure_for_method_calls = "allow"
 redundant_type_annotations = "warn"
 renamed_function_params = "warn"
 semicolon_outside_block = "warn"
+similar_names = "allow"
 string_to_string = "warn"
+struct_excessive_bools = "allow"
 style = { level = "warn", priority = -1 }
 suspicious = { level = "warn", priority = -1 }
+too_many_arguments = "allow"
+too_many_lines = "allow"
 undocumented_unsafe_blocks = "warn"
 unnecessary_safety_comment = "warn"
 unnecessary_safety_doc = "warn"
 unneeded_field_pattern = "warn"
 unused_result_ok = "warn"
+used_underscore_binding = "allow"
+used_underscore_items = "allow"
+wildcard_imports = "allow"
 
 [workspace.lints.rust]
 ambiguous_negative_literals = "warn"

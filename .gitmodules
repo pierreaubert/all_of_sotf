@@ -19,6 +19,9 @@
 [submodule "sofa-reader"]
 	path = sofa-reader
 	url = https://github.com/pierreaubert/sofa-reader
+[submodule "sotf-midi"]
+	path = sotf-midi
+	url = https://github.com/pierreaubert/sotf-midi
 [submodule "ms-rust-skill"]
 	path = skills/ms-rust-skill
 	url = https://gitlab.com/lx-industries/ms-rust-skill.git
